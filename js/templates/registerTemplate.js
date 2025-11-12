@@ -1,59 +1,32 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Cadastro na Plataforma ONG - Junte-se a nós como voluntário, doador ou organização">
-    <title>Cadastro - Plataforma ONG</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/base.css">
-    <link rel="stylesheet" href="../css/layout.css">
-    <link rel="stylesheet" href="../css/components.css">
-    <link rel="stylesheet" href="../css/utilities.css">
-</head>
-<body>
-    <header class="header" data-component="site-header">
-        <nav class="nav" aria-label="Navegação principal">
-            <div class="container nav-container">
-                <a class="logo-link" href="index.html">
-                    <img src="../images/logo-ong.png" alt="Logo da Plataforma ONG" width="48" height="48">
-                    <span class="logo-title">Plataforma ONG</span>
-                </a>
-                <button class="nav-toggle" type="button" aria-label="Alternar menu" aria-expanded="false">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-                <div class="nav-menu" data-visible="false">
-                    <ul class="nav-list" role="list">
-                        <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
-                        <li class="nav-item nav-item-dropdown">
-                            <button class="dropdown-toggle" type="button" aria-expanded="false">
-                                Sobre
-                                <span aria-hidden="true">▾</span>
-                            </button>
-                            <ul class="nav-submenu" data-visible="false">
-                                <li><a href="index.html#sobre">Nossa Organização</a></li>
-                                <li><a href="index.html#impacto">Impacto Social</a></li>
-                                <li><a href="index.html#componentes">Componentes</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item"><a class="nav-link" href="projetos.html">Projetos</a></li>
-                        <li class="nav-item"><a class="nav-link" href="cadastro.html" aria-current="page">Cadastro</a></li>
-                        <li class="nav-item"><a class="nav-link" href="index.html#contato">Contato</a></li>
-                    </ul>
-                    <div class="nav-actions">
-                        <a class="btn btn-secondary" href="#beneficios">Benefícios</a>
-                        <a class="btn btn-primary" href="#formulario">Começar</a>
-                    </div>
-                </div>
-            </div>
-        </nav>
-    </header>
+// ============================================================================
+// Template e ciclo de montagem da rota "register"
+// ============================================================================
 
-    <main>
+import { registerOptions, benefits } from '../data/registerData.js';
+import { initRegisterForm } from '../modules/registerForm.js';
+
+const renderRegisterOptions = () => registerOptions.map((option, index) => `
+    <button
+        class="card col-span-12 md:col-span-4 register-option${index === 0 ? ' active' : ''}"
+        type="button"
+        data-type="${option.type}"
+        aria-pressed="${index === 0 ? 'true' : 'false'}">
+        <div class="badge ${option.badge}">${option.icon}</div>
+        <h3>${option.title}</h3>
+        <p>${option.description}</p>
+    </button>
+`).join('');
+
+const renderBenefits = () => benefits.map(benefit => `
+    <article class="card text-center">
+        <div class="badge ${benefit.badge}">${benefit.title.split(' ')[0]}</div>
+        <h3>${benefit.title}</h3>
+        <p>${benefit.description}</p>
+    </article>
+`).join('');
+
+export function renderRegister() {
+    return `
         <section class="register-hero py-80 text-center" aria-labelledby="register-title">
             <div class="container stack-lg">
                 <span class="badge badge-secondary">Cadastro gratuito e seguro</span>
@@ -68,27 +41,13 @@
                     <h2 id="register-types-title">Como você quer participar?</h2>
                     <p>Selecione um perfil para personalizarmos o formulário de acordo com suas necessidades.</p>
                 </header>
-                <div class="grid grid-12 gap-lg">
-                    <button class="card col-span-12 md:col-span-4 register-option active" type="button" data-type="voluntario" aria-pressed="true">
-                        <div class="badge badge-primary">Voluntário</div>
-                        <h3>Quero doar meu tempo</h3>
-                        <p>Participe de projetos conforme sua disponibilidade e habilidades.</p>
-                    </button>
-                    <button class="card col-span-12 md:col-span-4 register-option" type="button" data-type="doador" aria-pressed="false">
-                        <div class="badge badge-success">Doador</div>
-                        <h3>Quero contribuir financeiramente</h3>
-                        <p>Escolha campanhas e acompanhe relatórios de impacto.</p>
-                    </button>
-                    <button class="card col-span-12 md:col-span-4 register-option" type="button" data-type="organizacao" aria-pressed="false">
-                        <div class="badge badge-warning">Organização</div>
-                        <h3>Sou uma ONG</h3>
-                        <p>Cadastre projetos, recrute voluntários e receba doações.</p>
-                    </button>
+                <div class="grid grid-12 gap-lg" data-register-options>
+                    ${renderRegisterOptions()}
                 </div>
             </div>
         </section>
 
-        <section class="section bg-neutral-50" id="formulario" aria-labelledby="register-form-title">
+        <section class="section bg-neutral-50" aria-labelledby="register-form-title">
             <div class="container stack-lg">
                 <header class="section-header">
                     <h2 id="register-form-title">Formulário de Cadastro</h2>
@@ -96,29 +55,41 @@
                 </header>
 
                 <form class="form" id="registerForm" novalidate>
-                    <!-- Informações pessoais -->
                     <fieldset class="form-section">
                         <legend>Informações pessoais</legend>
                         <div class="form-row two-columns">
                             <div class="form-group">
                                 <label for="nome">Nome completo *</label>
-                                <input type="text" id="nome" name="nome" required pattern="[A-Za-zÀ-ÿ\s]{2,100}" title="Digite seu nome completo (mínimo 2 caracteres)" aria-describedby="nome-helper">
+                                <input type="text" id="nome" name="nome" required
+                                       pattern="[A-Za-zÀ-ÿ\\s]{2,100}"
+                                       title="Digite seu nome completo (mínimo 2 caracteres)"
+                                       aria-describedby="nome-helper">
                                 <span class="form-helper" id="nome-helper">Use apenas letras</span>
                             </div>
                             <div class="form-group">
                                 <label for="email">E-mail *</label>
-                                <input type="email" id="email" name="email" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" title="Digite um e-mail válido">
+                                <input type="email" id="email" name="email" required
+                                       pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$"
+                                       title="Digite um e-mail válido">
                             </div>
                         </div>
 
                         <div class="form-row two-columns">
                             <div class="form-group">
                                 <label for="cpf">CPF *</label>
-                                <input type="text" id="cpf" name="cpf" required pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" placeholder="000.000.000-00" maxlength="14" title="Digite seu CPF no formato 000.000.000-00">
+                                <input type="text" id="cpf" name="cpf" required
+                                       pattern="\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}"
+                                       placeholder="000.000.000-00"
+                                       maxlength="14"
+                                       title="Digite seu CPF no formato 000.000.000-00">
                             </div>
                             <div class="form-group">
                                 <label for="telefone">Telefone *</label>
-                                <input type="tel" id="telefone" name="telefone" required pattern="\(\d{2}\)\s\d{4,5}-\d{4}" placeholder="(00) 00000-0000" maxlength="15" title="Digite seu telefone no formato (00) 00000-0000">
+                                <input type="tel" id="telefone" name="telefone" required
+                                       pattern="\\(\\d{2}\\)\\s\\d{4,5}-\\d{4}"
+                                       placeholder="(00) 00000-0000"
+                                       maxlength="15"
+                                       title="Digite seu telefone no formato (00) 00000-0000">
                             </div>
                         </div>
 
@@ -141,13 +112,15 @@
                         </div>
                     </fieldset>
 
-                    <!-- Endereço -->
                     <fieldset class="form-section">
                         <legend>Endereço</legend>
                         <div class="form-row two-columns">
                             <div class="form-group">
                                 <label for="cep">CEP *</label>
-                                <input type="text" id="cep" name="cep" required pattern="\d{5}-?\d{3}" placeholder="00000-000" maxlength="9">
+                                <input type="text" id="cep" name="cep" required
+                                       pattern="\\d{5}-?\\d{3}"
+                                       placeholder="00000-000"
+                                       maxlength="9">
                             </div>
                             <div class="form-group">
                                 <label for="estado">Estado *</label>
@@ -187,22 +160,26 @@
                         <div class="form-row two-columns">
                             <div class="form-group">
                                 <label for="cidade">Cidade *</label>
-                                <input type="text" id="cidade" name="cidade" required pattern="[A-Za-zÀ-ÿ\s]{2,50}">
+                                <input type="text" id="cidade" name="cidade" required
+                                       pattern="[A-Za-zÀ-ÿ\\s]{2,50}">
                             </div>
                             <div class="form-group">
                                 <label for="bairro">Bairro *</label>
-                                <input type="text" id="bairro" name="bairro" required pattern="[A-Za-zÀ-ÿ\s]{2,50}">
+                                <input type="text" id="bairro" name="bairro" required
+                                       pattern="[A-Za-zÀ-ÿ\\s]{2,50}">
                             </div>
                         </div>
 
                         <div class="form-row two-columns">
                             <div class="form-group">
                                 <label for="logradouro">Logradouro *</label>
-                                <input type="text" id="logradouro" name="logradouro" required pattern="[A-Za-zÀ-ÿ\s\d]{5,100}">
+                                <input type="text" id="logradouro" name="logradouro" required
+                                       pattern="[A-Za-zÀ-ÿ\\s\\d]{5,100}">
                             </div>
                             <div class="form-group">
                                 <label for="numero">Número *</label>
-                                <input type="text" id="numero" name="numero" required pattern="\d+[A-Za-z]?">
+                                <input type="text" id="numero" name="numero" required
+                                       pattern="\\d+[A-Za-z]?">
                             </div>
                         </div>
 
@@ -212,13 +189,12 @@
                         </div>
                     </fieldset>
 
-                    <!-- Voluntário -->
-                    <fieldset class="form-section" id="voluntarioFields">
+                    <fieldset class="form-section" id="voluntarioFields" data-register-section="voluntario">
                         <legend>Informações do voluntário</legend>
                         <div class="form-row two-columns">
                             <div class="form-group">
                                 <label for="areaInteresse">Área de interesse *</label>
-                                <select id="areaInteresse" name="areaInteresse" required>
+                                <select id="areaInteresse" name="areaInteresse" data-required="true">
                                     <option value="">Selecione</option>
                                     <option value="educacao">Educação</option>
                                     <option value="saude">Saúde</option>
@@ -232,7 +208,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="disponibilidade">Disponibilidade *</label>
-                                <select id="disponibilidade" name="disponibilidade" required>
+                                <select id="disponibilidade" name="disponibilidade" data-required="true">
                                     <option value="">Selecione</option>
                                     <option value="finais-semana">Finais de semana</option>
                                     <option value="dias-uteis">Dias úteis</option>
@@ -243,17 +219,17 @@
                         </div>
                         <div class="form-group">
                             <label for="experiencia">Experiência anterior</label>
-                            <textarea id="experiencia" name="experiencia" rows="4" placeholder="Conte-nos sobre sua experiência em voluntariado ou trabalho social..."></textarea>
+                            <textarea id="experiencia" name="experiencia" rows="4"
+                                      placeholder="Conte-nos sobre sua experiência em voluntariado ou trabalho social..."></textarea>
                         </div>
                     </fieldset>
 
-                    <!-- Doador -->
-                    <fieldset class="form-section" id="doadorFields" hidden>
+                    <fieldset class="form-section" id="doadorFields" data-register-section="doador" hidden>
                         <legend>Informações do doador</legend>
                         <div class="form-row two-columns">
                             <div class="form-group">
                                 <label for="tipoDoacao">Tipo de doação preferida *</label>
-                                <select id="tipoDoacao" name="tipoDoacao" required>
+                                <select id="tipoDoacao" name="tipoDoacao" data-required="true">
                                     <option value="">Selecione</option>
                                     <option value="unica">Doação única</option>
                                     <option value="mensal">Doação mensal</option>
@@ -284,23 +260,27 @@
                         </div>
                     </fieldset>
 
-                    <!-- Organização -->
-                    <fieldset class="form-section" id="organizacaoFields" hidden>
+                    <fieldset class="form-section" id="organizacaoFields" data-register-section="organizacao" hidden>
                         <legend>Informações da organização</legend>
                         <div class="form-row two-columns">
                             <div class="form-group">
                                 <label for="nomeOrganizacao">Nome da organização *</label>
-                                <input type="text" id="nomeOrganizacao" name="nomeOrganizacao" pattern="[A-Za-zÀ-ÿ\s]{2,100}">
+                                <input type="text" id="nomeOrganizacao" name="nomeOrganizacao"
+                                       pattern="[A-Za-zÀ-ÿ\\s]{2,100}" data-required="true">
                             </div>
                             <div class="form-group">
                                 <label for="cnpj">CNPJ *</label>
-                                <input type="text" id="cnpj" name="cnpj" pattern="\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}" placeholder="00.000.000/0000-00" maxlength="18">
+                                <input type="text" id="cnpj" name="cnpj"
+                                       pattern="\\d{2}\\.\\d{3}\\.\\d{3}/\\d{4}-\\d{2}"
+                                       placeholder="00.000.000/0000-00"
+                                       maxlength="18"
+                                       data-required="true">
                             </div>
                         </div>
                         <div class="form-row two-columns">
                             <div class="form-group">
                                 <label for="areaAtuacao">Área de atuação *</label>
-                                <select id="areaAtuacao" name="areaAtuacao">
+                                <select id="areaAtuacao" name="areaAtuacao" data-required="true">
                                     <option value="">Selecione</option>
                                     <option value="educacao">Educação</option>
                                     <option value="saude">Saúde</option>
@@ -324,11 +304,11 @@
                         </div>
                         <div class="form-group">
                             <label for="descricaoOrganizacao">Descrição</label>
-                            <textarea id="descricaoOrganizacao" name="descricaoOrganizacao" rows="4" placeholder="Conte-nos sobre a missão e atividades da sua organização..."></textarea>
+                            <textarea id="descricaoOrganizacao" name="descricaoOrganizacao" rows="4"
+                                      placeholder="Conte-nos sobre a missão e atividades da sua organização..."></textarea>
                         </div>
                     </fieldset>
 
-                    <!-- Termos -->
                     <fieldset class="form-section">
                         <legend>Termos e consentimentos</legend>
                         <label class="checkbox-label">
@@ -349,77 +329,21 @@
             </div>
         </section>
 
-        <section class="section" id="beneficios" aria-labelledby="benefits-title">
+        <section class="section" aria-labelledby="benefits-title">
             <div class="container stack-lg">
                 <header class="section-header">
                     <h2 id="benefits-title">Benefícios de se cadastrar</h2>
                     <p>Disponíveis para todos os perfis após a aprovação do cadastro.</p>
                 </header>
                 <div class="benefits-grid">
-                    <article class="card text-center">
-                        <div class="badge badge-primary">Projetos</div>
-                        <h3>Acesso exclusivo</h3>
-                        <p>Encontre iniciativas alinhadas aos seus valores e habilidades.</p>
-                    </article>
-                    <article class="card text-center">
-                        <div class="badge badge-success">Transparência</div>
-                        <h3>Relatórios de impacto</h3>
-                        <p>Acompanhe resultados e métricas em dashboards atualizados.</p>
-                    </article>
-                    <article class="card text-center">
-                        <div class="badge badge-warning">Reconhecimento</div>
-                        <h3>Certificações</h3>
-                        <p>Receba certificados digitais de participação e engajamento.</p>
-                    </article>
-                    <article class="card text-center">
-                        <div class="badge badge-secondary">Comunidade</div>
-                        <h3>Rede colaborativa</h3>
-                        <p>Conecte-se com outras pessoas e organizações do ecossistema.</p>
-                    </article>
+                    ${renderBenefits()}
                 </div>
             </div>
         </section>
-    </main>
+    `;
+}
 
-    <footer class="footer">
-        <div class="container stack-lg">
-            <div class="footer-content">
-                <section class="footer-section" aria-label="Informações de contato">
-                    <h3>Contato</h3>
-                    <address class="stack">
-                        <span>Rua das Organizações, 123<br>Centro - São Paulo/SP</span>
-                        <a href="tel:+5511999999999">(11) 99999-9999</a>
-                        <a href="mailto:contato@plataformaong.org.br">contato@plataformaong.org.br</a>
-                    </address>
-                </section>
-                <section class="footer-section" aria-label="Redes sociais">
-                    <h3>Redes Sociais</h3>
-                    <div class="stack">
-                        <a href="#" aria-label="Facebook da Plataforma ONG">Facebook</a>
-                        <a href="#" aria-label="Instagram da Plataforma ONG">Instagram</a>
-                        <a href="#" aria-label="LinkedIn da Plataforma ONG">LinkedIn</a>
-                        <a href="#" aria-label="YouTube da Plataforma ONG">YouTube</a>
-                    </div>
-                </section>
-                <section class="footer-section" aria-label="Links rápidos">
-                    <h3>Links úteis</h3>
-                    <div class="stack">
-                        <a href="index.html">Início</a>
-                        <a href="projetos.html">Projetos</a>
-                        <a href="#">Política de Privacidade</a>
-                        <a href="#">Termos de Uso</a>
-                    </div>
-                </section>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 Plataforma ONG. Todos os direitos reservados.</p>
-                <p>CNPJ: 12.345.678/0001-90</p>
-            </div>
-        </div>
-    </footer>
-
-    <div class="toast-stack" aria-live="polite" aria-atomic="true"></div>
-    <script src="../js/main.js"></script>
-</body>
-</html>
+export function mountRegister(rootElement) {
+    initRegisterForm(rootElement);
+}
 

@@ -292,6 +292,10 @@
     box-shadow: var(--shadow-lg);
 }
 
+.donation-card.featured {
+    border: 2px solid var(--color-accent-500);
+}
+
 .register-option.active {
     border: 2px solid var(--color-primary-500);
     box-shadow: var(--shadow-lg);
