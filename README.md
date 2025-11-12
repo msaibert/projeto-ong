@@ -100,6 +100,52 @@ plataforma-ong/
 - [x] Uso exclusivo de HTML, CSS e JS puro, mantendo o design system da entrega anterior.
 - [x] README atualizado com instruções, funcionalidades interativas e reforço do link público.
 
+## 🔀 Versionamento Profissional (GitFlow + SemVer)
+
+- Branches principais: `main` (produção) e `develop` (integração).
+- Branches auxiliares:
+  - `feature/<escopo>` para novas funcionalidades.
+  - `hotfix/<bug>` para correções críticas oriundas de produção.
+  - `release/<versão>` para estabilização antes do deploy.
+- Commits padronizados seguindo **Conventional Commits** (`feat:`, `fix:`, `docs:`, `chore:` ...).
+- Releases com versionamento semântico (`v1.0.0`, `v1.1.0`, `v1.1.1`...), geradas a partir de `release/*` e tagueadas em `main`.
+- GitHub Project:
+  - **Issues** para rastreamento de tarefas/bugs (linkadas a PRs).
+  - **Pull Requests** documentadas com checklist de QA e referências às issues.
+  - **Milestones** mapeando as fases da entrega (Entrega III, Entrega IV, etc.).
+
+## ♿ Acessibilidade (WCAG 2.1 Nível AA)
+
+- Navegação por teclado total (skip link, foco visível reforçado, menus e modais controláveis por tecla).
+- Marcação semântica (`main`, `header`, `nav`, `section`, `article`, `footer`) com atributos ARIA (`aria-live`, `aria-busy`, `aria-modal`, `aria-pressed`, `role="group"` para filtros).
+- Contraste mínimo garantido em todos os componentes:
+  - Tema padrão otimizado (checado com Lighthouse/Axe ≥ 4.5:1).
+  - **Modo escuro** e **modo alto contraste** acessíveis via seletor permanente na header (persistência em `localStorage`).
+- Feedback visual + textual em formulários: mensagens de erro com `role="alert"` e `aria-invalid`.
+- Toasts e alterações de tema anunciadas em região `aria-live`.
+
+## 🚀 Otimização e Build para Produção
+
+- **Minificação** de HTML, CSS e JS via script nativo: `node build/minify.js`
+  - Saída em `/dist`, preservando a mesma estrutura de pastas (`css`, `js`, `index.html`).
+  - Script remove comentários, espaços redundantes e gera arquivos prontos para deploy.
+- **Assets**: imagens comprimidas previamente (exportadas a partir do Squoosh/TinyPNG ≤ 250KB) e utilizadas diretamente em `/images`.
+- Código organizado para publicação: apenas tecnologias nativas, sem runtime externo.
+
+## 📦 Fluxo de Deploy
+
+1. Finalizar features na branch `feature/*` → abrir PR para `develop`.
+2. Consolidar release em `release/x.y.z`, executar `node build/minify.js` e validar build.
+3. Criar Pull Request de release para `main`, gerar tag `vx.y.z` e publicar release no GitHub.
+4. Após merge em `main`, atualizar `develop` com `main` para manter histórico linear.
+
+## 🤝 Boas Práticas no Repositório
+
+- Issues com labels (`feature`, `bug`, `enhancement`) e estimativas.
+- Pull Requests com descrição, checklist e captura de tela / gif quando aplicável.
+- Milestones registrando o progresso das entregas (III, IV, refinamentos).
+- README na raiz com instruções completas (execução, build, versionamento, acessibilidade e deploy).
+
 ## 🚀 Próximos Passos (sugestões)
 
 - Integrar APIs reais para projetos e campanhas (CMS / headless).

@@ -7,10 +7,12 @@
 
 import { initNavigation } from './modules/navigation.js';
 import { initFeedbackSystem } from './modules/feedback.js';
+import { initThemeControls } from './modules/theme.js';
 import { router } from './router.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     initFeedbackSystem();
+    initThemeControls();
     initNavigation();
     router.init();
 });

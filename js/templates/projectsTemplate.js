@@ -113,7 +113,7 @@ export function renderProjects() {
                     <p>Filtros inteligentes ajudam você a encontrar o projeto ideal de acordo com suas habilidades.</p>
                 </header>
 
-                <div class="flex flex-wrap" data-volunteer-filters>
+                <div class="flex flex-wrap" data-volunteer-filters role="group" aria-label="Filtrar oportunidades de voluntariado">
                     ${renderVolunteerFilters()}
                 </div>
 

@@ -63,6 +63,13 @@ export const router = {
         this.updateActiveNav(routeName);
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (typeof app.focus === 'function') {
+            try {
+                app.focus({ preventScroll: true });
+            } catch (error) {
+                app.focus();
+            }
+        }
     },
 
     /**

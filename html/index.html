@@ -13,7 +13,9 @@
     <link rel="stylesheet" href="../css/components.css">
     <link rel="stylesheet" href="../css/utilities.css">
 </head>
-<body>
+<body data-theme="light">
+    <a class="skip-link" href="#app">Pular para o conteúdo principal</a>
+    <div id="themeAnnouncement" class="sr-only" aria-live="assertive"></div>
     <!-- Cabeçalho -->
     <header class="header" data-component="site-header">
         <nav class="nav" aria-label="Navegação principal">
@@ -46,12 +48,23 @@
                         <a class="btn btn-primary" href="#/register" data-route="register">Quero Ajudar</a>
                     </div>
                 </div>
+                <div class="accessibility-toolbar" role="group" aria-label="Preferências de exibição">
+                    <label class="sr-only" for="themeSelector">Selecionar contraste e tema</label>
+                    <select id="themeSelector" class="theme-selector">
+                        <option value="light">Tema padrão</option>
+                        <option value="dark">Modo escuro</option>
+                        <option value="high-contrast">Alto contraste</option>
+                    </select>
+                    <button type="button" class="btn btn-ghost theme-reset" data-action="reset-theme">
+                        Redefinir tema
+                    </button>
+                </div>
             </div>
         </nav>
     </header>
 
     <!-- Conteúdo Principal (SPA) -->
-    <main id="app" aria-live="polite" aria-busy="true">
+    <main id="app" tabindex="-1" role="main" aria-live="polite" aria-busy="true">
         <div class="container stack-lg">
             <p class="text-center text-muted">Carregando conteúdo interativo...</p>
         </div>
