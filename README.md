@@ -1,210 +1,117 @@
-# Plataforma ONG - Projeto Acadêmico
+# Plataforma ONG – Design System Responsivo
 
-## 📋 Descrição do Projeto
+## 📋 Visão Geral
 
-Este projeto foi desenvolvido como parte da **Entrega I** da disciplina de Front-end, seguindo as especificações técnicas obrigatórias para criação de uma plataforma web completa para ONGs gerenciarem atividades, divulgarem projetos, captarem recursos e engajarem voluntários.
+Aplicação web estática para divulgação de projetos sociais, captação de recursos e cadastro de voluntários. A entrega foi adaptada para contemplar um **design system consistente**, **grade responsiva de 12 colunas**, navegação avançada e componentes de interface reutilizáveis construídos apenas com **HTML5** e **CSS3 puros**.
 
-## 🎯 Objetivos Alcançados
-
-### Objetivo Geral
-Desenvolver uma plataforma web completa para ONGs gerenciarem atividades, divulgarem projetos, captarem recursos e engajarem voluntários, aplicando conceitos estudados na disciplina.
-
-### Objetivos Específicos
-- ✅ **HTML5 Semântico**: Estruturas semânticas complexas implementadas
-- ✅ **CSS3 Avançado**: Leiautes responsivos e design moderno
-- ✅ **JavaScript Dinâmico**: Funcionalidades interativas e validações
-- ✅ **Acessibilidade**: Navegação por teclado e leitores de tela
-- ✅ **SEO**: Meta tags e estrutura semântica otimizada
-- ✅ **Responsividade**: Design mobile-first implementado
-
-## 📁 Estrutura do Projeto
+## 📁 Estrutura de Pastas
 
 ```
 plataforma-ong/
-├── index.html          # Página principal (sobre a ONG)
-├── projetos.html       # Página de projetos (voluntariado e doações)
-├── cadastro.html       # Página de cadastro com formulário complexo
-├── styles.css          # Estilos CSS3 responsivos
-├── script.js           # JavaScript com funcionalidades dinâmicas
-└── README.md           # Documentação do projeto
+├── css/
+│   ├── base.css         # Tokens do design system (cores, tipografia, espaçamento, breakpoints)
+│   ├── layout.css       # Layout geral, containers e grid de 12 colunas
+│   ├── components.css   # Componentes (header, navegação, cards, formulários, alerts, etc.)
+│   └── utilities.css    # Utilitários e animações
+├── html/
+│   ├── index.html       # Página principal com overview, grid e biblioteca de componentes
+│   ├── projetos.html    # Página de projetos, cards responsivos e campanhas de doação
+│   └── cadastro.html    # Formulário completo com validações e feedback visual
+├── images/              # Imagens utilizadas nas páginas
+├── js/
+│   └── main.js          # Navegação, modais, toasts, filtros e validações
+└── README.md
 ```
 
-## 🌐 Páginas Desenvolvidas
+> Abra o projeto iniciando por `html/index.html` para que os caminhos relativos funcionem corretamente.
 
-### 1. **index.html** - Página Principal
-- **Seção Hero**: Apresentação da plataforma
-- **Sobre a ONG**: Missão, visão, valores e estatísticas
-- **Nossa Equipe**: Apresentação dos membros da equipe
-- **Histórico**: Timeline da organização
-- **Relatórios**: Transparência e prestação de contas
-- **Contato**: Informações de contato completas
+## 🎨 Design System
 
-### 2. **projetos.html** - Projetos e Oportunidades
-- **Oportunidades de Voluntariado**: Cards com filtros por categoria
-- **Campanhas de Doação**: Sistema de doações com progresso
-- **Impacto**: Estatísticas de resultados
-- **Depoimentos**: Testemunhos de voluntários e doadores
+- **Paleta com 10 cores** (primárias, secundárias, acento, feedbacks e neutros)
+- **Tipografia** com hierarquia de 8 tamanhos (`--font-size-xs` até `--font-size-5xl`)
+- **Espaçamento modular** documentado em `base.css` com valores 8, 16, 24, 32, 48 e 64px (e extensões)
+- **Grade customizada de 12 colunas** (`.grid.grid-12`) com classes utilitárias de colunas responsivas (`.md:col-span-6`, `.lg:col-span-4`, etc.)
+- **Breakpoints** definidos como variáveis (`--bp-xs`, `--bp-sm`, `--bp-md`, `--bp-lg`, `--bp-xl`, `--bp-2xl`) totalizando 6 pontos de corte (≥320px, 480px, 640px, 768px, 1024px, 1280px)
+- **Tokens globais** para bordas, sombras e animações reutilizados em todos os componentes
 
-### 3. **cadastro.html** - Formulário de Cadastro
-- **Tipos de Cadastro**: Voluntário, Doador ou Organização
-- **Formulário Complexo**: Todos os campos obrigatórios implementados
-- **Validações**: Validação HTML5 e JavaScript
-- **Máscaras de Input**: CPF, telefone, CEP, CNPJ
-- **Busca Automática**: Endereço por CEP via API
+## 🌐 Páginas e Leiautes
 
-## 🛠️ Tecnologias Utilizadas
+- `index.html`: hero responsivo, seções “Sobre”, timeline, relatórios, indicadores, biblioteca de **alerts, badges, tags, toasts e modals**
+- `projetos.html`: cards com filtros por categoria usando Flexbox e Grid, campanhas de doação com barras de progresso e botões de valor
+- `cadastro.html`: formulário dinâmico com fieldsets específicos por perfil (voluntário, doador, organização), máscaras, validação e feedback visual
 
-### Front-end
-- **HTML5**: Estrutura semântica com elementos modernos
-- **CSS3**: Flexbox, Grid, variáveis CSS, animações
-- **JavaScript ES6+**: Funcionalidades dinâmicas e validações
-- **APIs**: ViaCEP para busca de endereços
+Cada página utiliza a grade de 12 colunas e combina **CSS Grid** na estrutura principal com **Flexbox** para alinhamentos internos.
 
-### Recursos Implementados
-- **Design Responsivo**: Mobile-first approach
-- **Acessibilidade**: WCAG 2.1 AA compliance
-- **Performance**: Otimizações de carregamento
-- **SEO**: Meta tags e estrutura otimizada
+## 🧭 Navegação & Acessibilidade
 
-## ✨ Funcionalidades Principais
+- Cabeçalho sticky com menu principal, submenu dropdown e versão mobile via hambúrguer
+- Dropdown acessível com `aria-expanded` e `aria-current`
+- Fechamento automático no mobile ao selecionar links
+- Modais e toasts com foco gerenciado, `aria-live` para feedbacks e atalhos de teclado (Esc)
+- Regras de foco visível e `visually-hidden` para leitores de tela
 
-### 🎨 Interface e Design
-- Design moderno e profissional
-- Paleta de cores consistente
-- Tipografia otimizada (Google Fonts - Inter)
-- Animações suaves e transições
-- Ícones e elementos visuais
+## 🧱 Componentes Implementados
 
-### 📱 Responsividade
-- **Mobile**: Otimizado para dispositivos móveis
-- **Tablet**: Layout adaptado para tablets
-- **Desktop**: Experiência completa em desktop
-- **Breakpoints**: 640px, 768px, 1024px, 1280px
+- **Botões** com todos os estados (`hover`, `focus`, `active`, `disabled`)
+- **Cards responsivos** para equipe, voluntariado, doações, benefícios e depoimentos
+- **Formulários** com feedback de validação, máscaras (CPF, CNPJ, telefone, CEP) e busca automática ViaCEP
+- **Sistema de feedback**: alerts inline, toasts, modais e badges/tags
+- **Badges** e **tags** em múltiplas variações de cor
 
-### 🔧 Funcionalidades JavaScript
-- **Navegação**: Menu hambúrguer responsivo
-- **Validações**: Validação em tempo real de formulários
-- **Máscaras**: CPF, telefone, CEP, CNPJ
-- **Filtros**: Sistema de filtros para projetos
-- **Animações**: Contadores animados e efeitos de entrada
-- **Notificações**: Sistema de notificações toast
-- **Busca CEP**: Integração com API ViaCEP
+Todos os componentes são modulados no diretório `css/` e documentados por comentários.
 
-### ♿ Acessibilidade
-- **Navegação por Teclado**: Todos os elementos acessíveis
-- **Leitores de Tela**: ARIA labels e roles
-- **Contraste**: Cores com contraste adequado
-- **Foco**: Indicadores visuais de foco
-- **Semântica**: Estrutura HTML semântica
+## 📱 Testar Responsividade
 
-## 📋 Especificações Técnicas Implementadas
+1. Abra `html/index.html` no navegador
+2. Utilize as tools de desenvolvedor e teste os breakpoints:
+   - 360px (mobile pequeno)
+   - 480px (mobile landscape)
+   - 640px (tablet vertical)
+   - 768px (tablet horizontal)
+   - 1024px (desktop padrão)
+   - 1280px+ (desktop amplo)
+3. Verifique:
+   - Comportamento do menu (hambúrguer ↔ desktop)
+   - Grade de 12 colunas ajustando cards e seções
+   - Tamanhos tipográficos e espaçamentos adaptados
+   - Abertura/fechamento de modais e toasts em diferentes tamanhos
 
-### HTML5 Semântico
-- ✅ Estrutura semântica com no mínimo 3 páginas
-- ✅ Hierarquia lógica de títulos em cada página
-- ✅ Uso de imagens com alt text
-- ✅ Elementos semânticos: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`
+## 🔧 Funcionalidades JS
 
-### Formulário Complexo (cadastro.html)
-- ✅ **Campos Obrigatórios**:
-  - Nome completo
-  - E-mail
-  - CPF (com máscara e validação)
-  - Telefone (com máscara)
-  - Data de nascimento
-  - Endereço completo (CEP, estado, cidade, bairro, logradouro, número)
-- ✅ **Validação HTML5**: Pattern, required, type
-- ✅ **Agrupamento Lógico**: Fieldsets e legends
-- ✅ **Máscaras de Input**: CPF, telefone, CEP, CNPJ
+- Navegação mobile, dropdown e smooth scrolling
+- Modais com backdrop, toasts com pilha e expiração automática
+- Filtros de voluntariado, seleção de valores de doação e feedback instantâneo
+- Máscaras de CPF, CNPJ, telefone e CEP com busca ViaCEP
+- Validação de formulário (HTML5 + regras personalizadas)
+- Registro condicionado de campos por tipo de cadastro
 
-### CSS3 Avançado
-- ✅ **Leiautes Responsivos**: Flexbox e Grid
-- ✅ **Design Moderno**: Variáveis CSS, sombras, gradientes
-- ✅ **Animações**: Transições e keyframes
-- ✅ **Mobile-First**: Abordagem responsiva
+## ♿ Boas Práticas de Acessibilidade
 
-### JavaScript
-- ✅ **Funcionalidades Dinâmicas**: Filtros, validações, máscaras
-- ✅ **Validações**: CPF, CNPJ, e-mail, telefone, CEP
-- ✅ **Integração API**: Busca de endereço por CEP
-- ✅ **UX**: Notificações, animações, feedback visual
+- Semântica HTML5 (`header`, `nav`, `main`, `section`, `article`, `footer`)
+- Labels associados, `aria-live`, `aria-modal`, `aria-describedby` e `aria-pressed`
+- Feedback textual e visual para estados de erro e sucesso
+- Navegação por teclado com foco visível e gerenciamento dentro de modais
 
-## 🚀 Como Executar o Projeto
+## ✅ Checklist de Requisitos Atendidos
 
-1. **Clone ou baixe** os arquivos do projeto
-2. **Abra** o arquivo `index.html` em um navegador web
-3. **Navegue** pelas páginas usando o menu de navegação
-4. **Teste** as funcionalidades:
-   - Formulário de cadastro
-   - Filtros de voluntariado
-   - Validações de campos
-   - Responsividade
+- [x] Design system com variáveis, paleta ≥8 cores, tipografia e espaçamento modular
+- [x] Grade customizada de 12 colunas + CSS Grid na estrutura principal
+- [x] Flexbox para componentes internos e alinhamentos
+- [x] Pelo menos 5 breakpoints responsivos
+- [x] Leiautes distintos para conteúdo (hero, cards, formulários, biblioteca de componentes)
+- [x] Menu responsivo com dropdown e hambúrguer
+- [x] Cards, botões com estados, formulários com validação visual
+- [x] Alerts, toasts, modals, badges/tags implementados
+- [x] Organização em pastas (`html`, `css`, `js`, `images`) e CSS modular
+- [x] README descrevendo testes de responsividade e documentação do design system
 
-## 📱 Teste de Responsividade
+## 🚀 Próximos Passos (sugestões)
 
-O projeto foi testado nos seguintes dispositivos:
-- **Mobile**: 320px - 640px
-- **Tablet**: 641px - 1024px
-- **Desktop**: 1025px+
-
-## 🔍 Validações Implementadas
-
-### Campos de Formulário
-- **CPF**: Algoritmo de validação completo
-- **CNPJ**: Algoritmo de validação completo
-- **E-mail**: Regex para formato válido
-- **Telefone**: Formato brasileiro
-- **CEP**: Formato e busca automática
-- **Data**: Validação de idade mínima (14 anos)
-
-### Funcionalidades
-- **Campos Obrigatórios**: Validação em tempo real
-- **Máscaras**: Aplicação automática durante digitação
-- **Feedback Visual**: Mensagens de erro e sucesso
-- **Acessibilidade**: ARIA labels e roles
-
-## 🎨 Paleta de Cores
-
-```css
---primary-color: #4F46E5    /* Azul principal */
---secondary-color: #10B981  /* Verde */
---accent-color: #F59E0B     /* Amarelo */
---danger-color: #EF4444     /* Vermelho */
---success-color: #10B981    /* Verde sucesso */
-```
-
-## 📊 Métricas de Performance
-
-- **Carregamento**: < 3 segundos
-- **Responsividade**: 100% em todos os dispositivos
-- **Acessibilidade**: WCAG 2.1 AA compliant
-- **SEO**: Meta tags otimizadas
-
-## 🔧 Melhorias Futuras
-
-- [ ] Integração com backend
-- [ ] Sistema de autenticação
-- [ ] Dashboard administrativo
-- [ ] Sistema de pagamentos
-- [ ] Chat em tempo real
-- [ ] PWA (Progressive Web App)
-
-## 📝 Conclusão
-
-Este projeto demonstra a aplicação completa dos conceitos de front-end estudados na disciplina, incluindo:
-
-- **HTML5 semântico** com estrutura bem organizada
-- **CSS3 avançado** com design responsivo e moderno
-- **JavaScript dinâmico** com validações e funcionalidades interativas
-- **Acessibilidade** seguindo padrões WCAG 2.1 AA
-- **SEO** otimizado para mecanismos de busca
-- **UX/UI** focado na experiência do usuário
-
-O projeto atende completamente aos requisitos da **Entrega I** e serve como base sólida para futuras implementações e melhorias.
+- Integrar dados reais via API
+- Adicionar testes automatizados de acessibilidade
+- Explorar transições adicionais para modais e toasts
+- Converter o design system em documentação viva (Storybook/Nextra)
 
 ---
 
-**Desenvolvido por**: [Seu Nome]  
-**Disciplina**: Front-end  
-**Instituição**: [Nome da Faculdade]  
-**Data**: 2024
+Desenvolvido para demonstrar boas práticas de **HTML + CSS puro** com foco em consistência visual, acessibilidade e responsividade. Utilize este repositório como base para evoluções futuras da plataforma.**

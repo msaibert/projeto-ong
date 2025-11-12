@@ -1,0 +1,111 @@
+/* ==========================================================================
+   Utilitários e Helpers
+   ==========================================================================
+   Classes auxiliares para espaçamento, alinhamento, animações e ajustes
+   pontuais. Utilizar com parcimônia para manter consistência do Design System.
+   ========================================================================== */
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.text-muted { color: var(--color-neutral-500); }
+.text-primary { color: var(--color-primary-500); }
+.text-success { color: var(--color-success-500); }
+.text-danger { color: var(--color-danger-500); }
+.text-warning { color: var(--color-warning-500); }
+
+.bg-neutral-50 { background-color: var(--color-neutral-50); }
+.bg-primary { background-color: var(--color-primary-500); color: var(--color-white); }
+
+.gap-sm { gap: var(--space-16); }
+.gap-md { gap: var(--space-24); }
+.gap-lg { gap: var(--space-32); }
+.gap-xl { gap: var(--space-48); }
+
+.stack {
+    display: grid;
+    gap: var(--space-16);
+}
+
+.stack-lg {
+    display: grid;
+    gap: var(--space-24);
+}
+
+.flex {
+    display: flex;
+    gap: var(--space-16);
+}
+
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-16);
+}
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flex-wrap {
+    flex-wrap: wrap;
+}
+
+.w-full { width: 100%; }
+
+.mt-16 { margin-top: var(--space-16); }
+.mt-24 { margin-top: var(--space-24); }
+.mt-32 { margin-top: var(--space-32); }
+.mt-48 { margin-top: var(--space-48); }
+.mb-24 { margin-bottom: var(--space-24); }
+.mb-32 { margin-bottom: var(--space-32); }
+.mb-48 { margin-bottom: var(--space-48); }
+
+.py-64 { padding-block: var(--space-64); }
+.py-80 { padding-block: var(--space-80); }
+.px-24 { padding-inline: var(--space-24); }
+.px-32 { padding-inline: var(--space-32); }
+
+.shadow-sm { box-shadow: var(--shadow-sm); }
+.shadow-md { box-shadow: var(--shadow-md); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+
+.rounded-md { border-radius: var(--radius-md); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-xl { border-radius: var(--radius-xl); }
+
+/* Animações ------------------------------------------------------------ */
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slide-in-bottom {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.grid-align-center {
+    align-items: center;
+}
+
